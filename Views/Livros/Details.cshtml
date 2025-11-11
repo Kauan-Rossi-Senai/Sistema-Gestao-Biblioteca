@@ -1,0 +1,36 @@
+﻿@model GestaoBiblioteca.Models.Livro
+
+@{
+	ViewData["Title"] = "Details";
+}
+
+<h1>Detalhes</h1>
+
+<div>
+	<h4>Livro</h4>
+	<hr />
+	<table class="table table-info">
+		<thead>
+			<tr>
+				<th>@Html.DisplayNameFor(Model => Model.Titulo)</th>
+				<th>@Html.DisplayNameFor(Model => Model.Autor)</th>
+				<th>@Html.DisplayNameFor(Model => Model.AnoPublicacao)</th>
+				<th>@Html.DisplayNameFor(Model => Model.Estoque)</th>
+				<th>@Html.DisplayNameFor(Model => Model.Categoria)</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>@Html.DisplayFor(Model => Model.Titulo)</td>
+				<td>@Html.DisplayFor(Model => Model.Autor)</td>
+				<td>@Html.DisplayFor(Model => Model.AnoPublicacao)</td>
+				<td>@Html.DisplayFor(Model => Model.Estoque)</td>
+				<td>@Html.DisplayFor(Model => Model.Categoria.Id)</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+<div>
+	<a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Edit</a> |
+	<a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

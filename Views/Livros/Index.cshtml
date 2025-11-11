@@ -1,0 +1,61 @@
+﻿@model IEnumerable<GestaoBiblioteca.Models.Livro>
+
+@{
+	ViewData["Title"] = "Index";
+}
+
+<h1>Livros</h1>
+
+<br />
+<a asp-action="Create" class="btn btn-primary">Novo Livro</a>
+<br />
+<br />
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.Titulo)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Autor)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.AnoPublicacao)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Estoque)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Categoria)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.Titulo)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Autor)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.AnoPublicacao)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Estoque)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Categoria.Nome)
+				</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a> |
+					<a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a> |
+					<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
